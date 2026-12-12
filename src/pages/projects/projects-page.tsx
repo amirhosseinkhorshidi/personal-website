@@ -12,7 +12,7 @@ export function ProjectsPage() {
     <section className="flex flex-col gap-6">
       <PageMeta
         title={`پروژه‌ها | ${site.name}`}
-        description="پروژه‌هایی که امیرحسین خورشیدی ساخته: کراکن استور، فروشگاه آنلاین گیفت کارت؛ پلتفرم کات برای رزرو نوبت آرایشگاه؛ و تتر واچ، ربات تلگرامی قیمت لحظه‌ای تتر."
+        description="پروژه‌هایی که امیرحسین خورشیدی ساخته: کراکن استور، فروشگاه آنلاین گیفت کارت؛ پلتفرم کات، سایت اختصاصی و نوبت‌دهی آنلاین سالن‌های زیبایی؛ و تتر واچ، ربات تلگرامی قیمت لحظه‌ای تتر."
         path="/projects"
       />
       <h1 className="sr-only">پروژه‌های من</h1>
@@ -60,14 +60,9 @@ export function ProjectsPage() {
               <div className="flex flex-col gap-2 px-3">
                 <div className="flex items-baseline gap-2">
                   <h2 className="font-semibold">{project.name}</h2>
-                  {project.status && (
-                    <span className="self-center rounded-full bg-primary/10 px-2 py-0.5 font-medium text-primary text-xs">
-                      {project.status}
-                    </span>
-                  )}
-                  {project.year && (
-                    <span className="self-center rounded-full bg-muted px-2 py-0.5 font-medium text-muted-foreground text-xs">
-                      از {project.year}
+                  {project.badge && (
+                    <span className="self-center rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 font-medium text-primary text-xs">
+                      {project.badge}
                     </span>
                   )}
                 </div>
