@@ -1,7 +1,12 @@
-import { cloneElement, useSyncExternalStore } from 'react';
-import { type Activity, ActivityCalendar, type BlockElement } from 'react-activity-calendar';
+import { type ComponentProps, cloneElement, useSyncExternalStore } from 'react';
+import { ActivityCalendar } from 'react-activity-calendar';
 import { site } from '@/lib/site';
-import { useGitHubContributions } from './use-github-contributions';
+import { type Activity, useGitHubContributions } from './use-github-contributions';
+
+/** One day's block as the calendar draws it, read off its props like `Activity`. */
+type BlockElement = Parameters<
+  NonNullable<ComponentProps<typeof ActivityCalendar>['renderBlock']>
+>[0];
 
 // Theme tokens rather than GitHub's greens, so the grid follows the site's
 // colours and flips with the system theme on its own. The empty tone, then the

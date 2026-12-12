@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react';
-import type { Activity } from 'react-activity-calendar';
+import { type ComponentProps, useEffect, useState } from 'react';
+import type { ActivityCalendar } from 'react-activity-calendar';
+
+/** One day of the calendar, read off its props: the package declares the type but does not export it. */
+export type Activity = ComponentProps<typeof ActivityCalendar>['data'][number];
 
 // Third-party mirror of GitHub's contribution graph; needs no token.
 const API_URL = 'https://github-contributions-api.jogruber.de/v4/';
